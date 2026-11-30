@@ -167,7 +167,7 @@ details.viet p{margin:10px 0 0;color:var(--muted)}
 </div>
 <script>
 /* ===== CONFIG: STUDENT_NAME is the name written in the Google Sheet; SHEET_URL is the Apps Script web app ===== */
-const CONFIG={STUDENT_NAME:"Student (Cyber Attacks)",SHEET_URL:"https://script.google.com/macros/s/AKfycbyutXJNZwBIbM9bVDLP8QvtG8YdAHdITz8CGW4IIujHpgnUKQL0mE_lj5dTR92rY3g7MA/exec"};
+const CONFIG={STUDENT_NAME:"Student (Cyber Attacks)",SHEET_GID:"2071230569",SHEET_URL:"https://script.google.com/macros/s/AKfycbyutXJNZwBIbM9bVDLP8QvtG8YdAHdITz8CGW4IIujHpgnUKQL0mE_lj5dTR92rY3g7MA/exec"};
 /* ================================================================================================== */
 const U="Cyber Attacks";
 const G=[
@@ -300,7 +300,7 @@ const formReady=()=>/^https:\/\/script\.google\.com\//.test(CONFIG.SHEET_URL);
 function line(r){return [r.name||S.name,U+" · Bài "+r.q,r.correct+"/"+r.total,"hints "+r.hints,fmt(r.t)].join(" | ")}
 async function send(r){
  const b=new URLSearchParams();
- b.append("id",r.id);b.append("name",r.name);b.append("quiz",U+" · Bài "+r.q+" - "+r.title);b.append("score",r.correct+"/"+r.total);b.append("hints",String(r.hints));
+ b.append("gid",CONFIG.SHEET_GID);b.append("id",r.id);b.append("name",r.name);b.append("quiz",U+" · Bài "+r.q+" - "+r.title);b.append("score",r.correct+"/"+r.total);b.append("hints",String(r.hints));
  b.append("status",r.partial?"Dở dang (đã làm "+r.answered+"/"+r.total+" câu)":"Hoàn thành");
  await fetch(CONFIG.SHEET_URL,{method:"POST",mode:"no-cors",body:b});
 }
